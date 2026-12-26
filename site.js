@@ -215,6 +215,7 @@
     if (!r.ok) throw 0;
     return r.json();
   }).then(function (v) {
+    if ($('#codigo')) $('#codigo').hidden = !v.assets.some(function (x) { return x.name === 'RetroHub-codigo.zip'; });
     botoes.forEach(function (b) {
       var a = v.assets.filter(function (x) { return x.name === b.dataset.arquivo; })[0];
       var info = todos('[data-info="' + b.dataset.arquivo + '"]');
