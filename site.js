@@ -160,6 +160,19 @@
     });
   }
 
+  // Demonstração da tradução.
+  var traduzir = $('#traduzir');
+  if (traduzir) {
+    var FALAS = [['The blue crystal is glowing.', 'Do you want to touch it?', 'Traduzir para o português'], ['O cristal azul está brilhando.', 'Você quer tocar nele?', 'Voltar ao original']];
+    var fala = 0;
+    traduzir.addEventListener('click', function () {
+      fala = 1 - fala;
+      $('#l1').textContent = FALAS[fala][0];
+      $('#l2').textContent = FALAS[fala][1];
+      traduzir.textContent = FALAS[fala][2];
+    });
+  }
+
   // DOWNLOAD
   var abas = todos('.abas a');
   if (abas.length) {

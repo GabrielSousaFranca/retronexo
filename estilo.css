@@ -49,6 +49,11 @@ a{color:var(--acc)}
 .capa .w{display:grid;grid-template-columns:minmax(0,1.08fr) auto;gap:32px 72px;align-items:center;padding-block:56px 72px}
 .capa h1{min-height:3.25em}
 .capa .fala{display:grid;gap:22px;justify-items:start}
+.capa .fala>p.preco{font-size:1rem;margin-top:-8px}
+.loja{align-items:start}
+.loja .passos{margin-top:14px}
+.demo{display:grid;gap:16px;position:sticky;top:100px}
+.demo svg{display:block;width:100%;border-radius:18px;border:10px solid #0b0d10;box-shadow:0 0 0 2px #3b424b;background:#07203f}
 .capa .fala>p{font-size:1.2rem;color:var(--soft);max-width:46ch}
 .acoes{display:flex;flex-wrap:wrap;gap:12px}
 .comando{display:flex;align-items:center;gap:26px;margin-top:14px}
