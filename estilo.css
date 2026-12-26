@@ -51,6 +51,7 @@ a{color:var(--acc)}
 .capa .fala{display:grid;gap:22px;justify-items:start}
 .capa .fala>p.preco{font-size:1rem;margin-top:-8px}
 .loja{align-items:start}
+.fala2{font:700 1.4rem/1.35 var(--disp),sans-serif;color:var(--acc)}
 .loja .passos{margin-top:14px}
 .demo{display:grid;gap:16px;position:sticky;top:100px}
 .demo svg{display:block;width:100%;border-radius:18px;border:10px solid #0b0d10;box-shadow:0 0 0 2px #3b424b;background:#07203f}
