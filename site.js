@@ -1,13 +1,13 @@
-/* RetroHub: temas da capa, abas de download e versão publicada. */
+/* RetroNexo: temas da capa, abas de download e versão publicada. */
 (function () {
   'use strict';
-  var REPO = 'GabrielSousaFranca/retrohub';
+  var REPO = 'GabrielSousaFranca/retronexo';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var todos = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
   // Cores tiradas do app: topo, base, texto, destaque, enfeite e a letra dos títulos.
   var TEMAS = [
-    ['RetroHub', '#0B202B', '#050F17', '#FFFFFF', '#35D5D5', '#35D5D5', "'Oxanium'"],
+    ['RetroNexo', '#0B202B', '#050F17', '#FFFFFF', '#35D5D5', '#35D5D5', "'Oxanium'"],
     ['Televisão', '#3A2416', '#1A0F08', '#FFF3E3', '#FF9F43', '#9A6236', "'Barlow Condensed'"],
     ['Mapa', '#1E5B34', '#123F24', '#FFFFFF', '#FFDC5C', '#C9A45C', "'Nunito'"],
     ['Vinil', '#17182B', '#08090F', '#F6F4FF', '#FF8272', '#454A86', "'Josefin Sans'"],
@@ -35,10 +35,10 @@
 
   var ICONES = ['M4 5h7v14H4zM13 5h7v14h-7z', 'M12 20 4.5 12.5a4.6 4.6 0 0 1 7.5-5 4.6 4.6 0 0 1 7.5 5z', 'M12 7v5l3.5 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z', 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5 21 21', 'M4 9h16l-1 11H5zM8 9a4 4 0 0 1 8 0'];
   var pe = '<div class="pe">' + ICONES.map(function (d) { return '<svg viewBox="0 0 24 24"><path d="' + d + '"/></svg>'; }).join('') + '</div>';
-  var cab = '<div class="cab">' + simbolo + 'RetroHub</div>';
+  var cab = '<div class="cab">' + simbolo + 'RetroNexo</div>';
   var nome = function (j) { return '<div class="nome">' + JOGOS[j][0] + '<small>' + (j + 1) + ' de 5</small></div>'; };
 
-  function retrohub(j) {
+  function retronexo(j) {
     var bolas = ICONES.map(function (d, i) {
       return '<i style="position:absolute;top:420px;left:' + (16 + i * 56) + 'px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--sur);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="22" fill="none" stroke="var(--acc)" stroke-width="1.8" stroke-linejoin="round"><path d="' + d + '"/></svg></i>';
     }).join('');
@@ -106,7 +106,7 @@
       pasta('Portáteis', '#E0567A', 8) + pasta('De mesa', '#1F8A70', 108) + pasta('Discos', '#5B3FD0', 208) +
       icone(j + 1, 8, 350) + icone(j + 2, 108, 350) + icone(j + 3, 208, 350) + icone(j + 4, 8, 456) + pe.replace('class="pe"', 'class="pe" style="background:#d0cdc6;' + r + '--acc:#1C3C8C"');
   }
-  var TELAS = [retrohub, televisao, mapa, vinil, bits, fita, aquario, computador];
+  var TELAS = [retronexo, televisao, mapa, vinil, bits, fita, aquario, computador];
 
   var tema = 0, jogo = 0, tela = $('#tela'), raiz = document.documentElement;
   function luz(h) {
@@ -125,7 +125,7 @@
       $('#anuncio').textContent = 'Tema ' + t[0] + ', jogo ' + JOGOS[jogo][0];
     }
   }
-  try { tema = Math.min(TEMAS.length - 1, Math.max(0, parseInt(localStorage.getItem('retrohub-tema'), 10) || 0)); } catch (e) { /* sem memória no navegador */ }
+  try { tema = Math.min(TEMAS.length - 1, Math.max(0, parseInt(localStorage.getItem('retronexo-tema'), 10) || 0)); } catch (e) { /* sem memória no navegador */ }
   vestir();
 
   function mover(lado) {
@@ -134,7 +134,7 @@
     else if (lado === 'baixo') jogo = (jogo + 1) % 5;
     else jogo = (jogo + 4) % 5;
     vestir();
-    try { localStorage.setItem('retrohub-tema', tema); } catch (e) { /* idem */ }
+    try { localStorage.setItem('retronexo-tema', tema); } catch (e) { /* idem */ }
   }
   todos('.pad button').forEach(function (b) { b.addEventListener('click', function () { mover(b.dataset.lado); }); });
   var pad = $('.pad');
@@ -215,7 +215,7 @@
     if (!r.ok) throw 0;
     return r.json();
   }).then(function (v) {
-    if ($('#codigo')) $('#codigo').hidden = !v.assets.some(function (x) { return x.name === 'RetroHub-codigo.zip'; });
+    if ($('#codigo')) $('#codigo').hidden = !v.assets.some(function (x) { return x.name === 'RetroNexo-codigo.zip'; });
     botoes.forEach(function (b) {
       var a = v.assets.filter(function (x) { return x.name === b.dataset.arquivo; })[0];
       var info = todos('[data-info="' + b.dataset.arquivo + '"]');
