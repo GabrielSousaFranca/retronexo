@@ -69,6 +69,12 @@ a{color:var(--acc)}
 .pad button:active svg,.pad button.on svg{translate:0 calc(1.6*var(--u))}
 .pad::after{content:"";position:absolute;inset:0;margin:auto;width:calc(9.2*var(--u));height:calc(9.2*var(--u));border-radius:50%;background:var(--ink)}
 
+/* Junto da imagem, para quem usa o dedo e não vê o direcional. */
+.vira{display:none;position:absolute;top:50%;width:52px;height:52px;margin-top:-26px;border:3px solid #0b0d10;border-radius:50%;background:#35D5D5;color:#04161c;padding:0;place-items:center;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;z-index:2}
+.vira.esquerda{left:-20px}
+.vira.direita{right:-20px;background:#FF7A66}
+.vira:active{filter:brightness(.88)}
+
 /* celular */
 .fone{width:326px;height:652px;padding:11px;border-radius:50px;background:#0b0d10;box-shadow:0 0 0 2px #3b424b,0 34px 70px -20px rgb(0 0 0/.65);position:relative}
 .tela{position:relative;width:304px;height:630px;border-radius:40px;overflow:hidden;background:linear-gradient(var(--a),var(--b));color:var(--ink);font-family:var(--disp),sans-serif;line-height:1.2}
@@ -117,13 +123,13 @@ footer nav a{padding:8px 0}
 /* baixar */
 .baixar{background:linear-gradient(var(--a),var(--b));min-height:70vh}
 .baixar h1{margin-bottom:32px;font-size:clamp(2.3rem,4.6vw,3.5rem)}
-.abas{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.abas a{display:flex;align-items:center;gap:20px;padding:26px 28px;border-radius:18px;border:2px solid var(--line);color:var(--ink);text-decoration:none;font:700 clamp(1.3rem,2.6vw,1.9rem)/1.15 var(--disp),sans-serif}
+.abas{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.abas a{display:flex;align-items:center;gap:18px;padding:24px 22px;border-radius:18px;border:2px solid var(--line);color:var(--ink);text-decoration:none;font:700 clamp(1.3rem,2.6vw,1.9rem)/1.15 var(--disp),sans-serif}
 .abas a small{display:block;font:400 1rem/1.4 var(--texto);color:var(--soft);margin-top:5px}
 .abas a:hover{background:var(--sur)}
 .abas a[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:var(--on)}
 .abas a[aria-selected=true] small{color:var(--on)}
-.abas svg{width:44px;height:58px;flex:none;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+.abas svg{height:58px;flex:none;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
 .painel{padding-top:48px;display:grid;gap:44px}
 .painel[hidden]{display:none}
 .pegar{display:grid;gap:14px;justify-items:start}
@@ -149,6 +155,7 @@ footer nav a{padding:8px 0}
 .texto p{margin:10px 0}
 
 @media (max-width:960px){
+.vira{display:grid}
 .capa .w{grid-template-columns:1fr;justify-items:center;padding-top:36px;gap:36px}
 .capa .fala{width:100%}
 .capa h1{min-height:0}
@@ -158,10 +165,13 @@ footer nav a{padding:8px 0}
 @media (max-width:640px){
 .topo nav a:not(.btn){display:none}
 .lista>div{grid-template-columns:1fr}
-.abas a{flex-direction:column;align-items:flex-start;gap:12px;padding:20px 18px}
+.abas{grid-template-columns:1fr}
+.abas a{padding:16px 18px}
+.abas svg{width:44px;height:44px}
 .passos>li{padding-left:58px}
 .comando{gap:18px}
 .pad{--u:2.5px}
 .fone{scale:.94;margin-block:-18px}
+.vira{display:grid}
 }
 @media (prefers-reduced-motion:reduce){*,:root{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

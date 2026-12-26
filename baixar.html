@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Baixar RetroNexo: APK para Android e instalação no iPhone</title>
-<meta name="description" content="Baixe o APK do RetroNexo para Android ou siga o passo a passo para instalar no iPhone. Versão beta gratuita.">
+<title>Baixar RetroNexo para Android, Windows e iPhone</title>
+<meta name="description" content="Baixe o RetroNexo para Android ou para Windows, ou siga o passo a passo para instalar no iPhone. Versão beta gratuita.">
 <meta name="theme-color" content="#0B202B">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Baixar RetroNexo: APK para Android e instalação no iPhone">
-<meta property="og:description" content="Baixe o APK do RetroNexo para Android ou siga o passo a passo para instalar no iPhone. Versão beta gratuita.">
+<meta property="og:title" content="Baixar RetroNexo para Android, Windows e iPhone">
+<meta property="og:description" content="Baixe o RetroNexo para Android ou para Windows, ou siga o passo a passo para instalar no iPhone. Versão beta gratuita.">
 <meta property="og:image" content="https://gabrielsousafranca.github.io/retronexo/capa.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://gabrielsousafranca.github.io/retronexo/baixar.html">
@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="RetroNexo">
 <link rel="icon" href="icone.png" type="image/png">
 <link rel="apple-touch-icon" href="icone.png">
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="estilo.css?v=3">
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -27,16 +27,29 @@
 </div></header>
 <main id="conteudo">
 <div class="baixar"><div class="w" style="padding-block:56px 96px">
-<h1>Em qual celular você vai jogar?</h1>
+<h1>Onde você vai jogar?</h1>
 <p class="claro" style="margin:-14px 0 28px">Esta é uma versão beta: ela funciona, mas ainda pode ter erros. Se encontrar um, <a href="mailto:sousagabrielfranca@gmail.com?subject=Erro%20no%20RetroNexo">escreva para nós</a>. É grátis durante o desenvolvimento.</p>
-<div class="abas" role="tablist" aria-label="Sistema do celular">
+<div class="abas" role="tablist" aria-label="Sistema do aparelho">
 <a role="tab" href="#android" id="aba-android" data-aba="android" aria-controls="painel-android" aria-selected="true"><svg viewBox="0 0 44 58" aria-hidden="true"><rect x="3" y="3" width="38" height="52" rx="6"/><circle cx="22" cy="10" r="1"/></svg><span>Android<small>Baixe o arquivo e instale</small></span></a>
+<a role="tab" href="#windows" id="aba-windows" data-aba="windows" aria-controls="painel-windows" aria-selected="false"><svg viewBox="0 0 58 58" aria-hidden="true"><rect x="3" y="8" width="52" height="34" rx="4"/><path d="M29 42v9M18 52h22"/></svg><span>Windows<small>Baixe o instalador</small></span></a>
 <a role="tab" href="#iphone" id="aba-iphone" data-aba="iphone" aria-controls="painel-iphone" aria-selected="false"><svg viewBox="0 0 44 58" aria-hidden="true"><rect x="3" y="3" width="38" height="52" rx="10"/><path d="M17 10h10M16 49h12"/></svg><span>iPhone<small>Com a ajuda de um computador</small></span></a>
 </div>
 
 <div class="painel" id="painel-android" role="tabpanel" aria-labelledby="aba-android">
 <div class="pegar"><a class="btn" href="https://github.com/GabrielSousaFranca/retronexo/releases/latest/download/RetroNexo.apk" data-arquivo="RetroNexo.apk">Baixar o APK</a><p class="claro" data-info="RetroNexo.apk">O download vem do GitHub.</p></div>
 <section class="fase" style="padding-bottom:0"><header><h2 style="font-size:1.7rem">Como instalar</h2><p class="claro">É só na primeira vez. Para atualizar, baixe de novo e instale por cima.</p></header><ol class="passos" style="--de:0"><li><h3>Abra o arquivo baixado</h3><p>Toque no aviso do download ou procure por RetroNexo.apk na pasta Downloads.</p></li><li><h3>Permita a instalação</h3><p>O Android pergunta se o navegador pode instalar apps. Toque em <span class="caminho">Configurações</span>, ligue a permissão e volte. O nome da opção muda um pouco em cada marca.</p></li><li><h3>Toque em Instalar</h3><p>O Play Protect pode avisar que não conhece o app, porque ele não vem da Play Store. Confirme só se você baixou o arquivo desta página.</p></li></ol></section>
+</div>
+
+<div class="painel" id="painel-windows" role="tabpanel" aria-labelledby="aba-windows">
+<div class="pegar"><a class="btn" href="https://github.com/GabrielSousaFranca/retronexo/releases/latest/download/RetroNexo-Instalar.exe" data-arquivo="RetroNexo-Instalar.exe">Baixar o instalador</a><p class="claro" data-info="RetroNexo-Instalar.exe">O download vem do GitHub.</p></div>
+<p class="claro" style="margin-top:18px">Funciona no Windows 10 e no Windows 11, de 64 bits.</p>
+<section class="fase" style="padding-bottom:0"><header><h2 style="font-size:1.7rem">Como instalar</h2><p class="claro">Não precisa da senha de administrador. Para atualizar, baixe de novo e instale por cima.</p></header><ol class="passos" style="--de:0"><li><h3>Abra o arquivo baixado</h3><p>Ele se chama RetroNexo-Instalar.exe e fica na pasta Downloads. Se o navegador perguntar, escolha manter o arquivo.</p></li><li><h3>Passe pelo aviso do Windows</h3><p>O Windows avisa que não conhece quem fez o programa, porque ele ainda não tem um certificado pago. Se você baixou desta página, clique em <span class="caminho">Mais informações, Executar assim mesmo</span>.</p></li><li><h3>Clique em Instalar</h3><p>No fim, clique em Concluir e o RetroNexo abre. Ele também deixa um ícone na área de trabalho.</p></li></ol></section>
+<section class="fase" style="padding-bottom:0"><header><h2 style="font-size:1.7rem">Como jogar</h2><p class="claro">Dá para trocar todas as teclas em Ajustes, Controles.</p></header><ol class="passos" style="--de:0"><li><h3>Adicione os seus jogos</h3><p>Arraste os arquivos para a janela do RetroNexo. Os originais continuam onde estão.</p></li><li><h3>Escolha teclado ou controle</h3><p>No teclado, as setas movem, X é o botão A e Z é o botão B. Um controle USB ou Bluetooth aparece sozinho.</p></li><li><h3>Traga o seu progresso</h3><p>Entre com a mesma conta do Google que você usa no celular.</p></li></ol></section>
+<section class="fase" style="padding-bottom:0"><header><h2 style="font-size:1.7rem">Se algo der errado</h2></header><div>
+<details><summary>Um jogo de PSP está lento</summary><div><p>Abra Ajustes, Tela, e troque a Resolução do PSP para Leve. Atualizar o programa da placa de vídeo também ajuda.</p></div></details>
+<details><summary>O controle não aparece</summary><div><p>Confira se o Windows reconhece o controle e ligue de novo. Em Ajustes, Controles, a aba Controle mostra o nome dele quando está ligado.</p></div></details>
+<details><summary>Quero desinstalar</summary><div><p>Use a lista de aplicativos instalados do Windows. Os jogos e os saves ficam na pasta RetroNexo, dentro da sua pasta de usuário, até você apagar.</p></div></details>
+</div></section>
 </div>
 
 <div class="painel" id="painel-iphone" role="tabpanel" aria-labelledby="aba-iphone">
@@ -59,6 +72,6 @@
 <nav aria-label="Rodapé"><a href="baixar.html">Baixar</a><a href="privacidade.html">Política de Privacidade</a><a href="mailto:sousagabrielfranca@gmail.com">Contato: sousagabrielfranca@gmail.com</a></nav>
 <p>O RetroNexo não vende nem distribui jogos comerciais. Ele não tem ligação com os fabricantes dos consoles, com o Google, com a Apple ou com o RetroAchievements. Os nomes de consoles pertencem aos seus donos.</p>
 </div></footer>
-<script src="site.js"></script>
+<script src="site.js?v=3"></script>
 </body>
 </html>

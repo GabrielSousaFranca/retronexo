@@ -136,7 +136,7 @@
     vestir();
     try { localStorage.setItem('retronexo-tema', tema); } catch (e) { /* idem */ }
   }
-  todos('.pad button').forEach(function (b) { b.addEventListener('click', function () { mover(b.dataset.lado); }); });
+  todos('.pad button,.vira').forEach(function (b) { b.addEventListener('click', function () { mover(b.dataset.lado); }); });
   var pad = $('.pad');
   if (pad) {
     var TECLAS = { ArrowRight: 'direita', ArrowLeft: 'esquerda', ArrowUp: 'cima', ArrowDown: 'baixo' };
@@ -186,15 +186,17 @@
     };
     var pelaPagina = function () {
       var h = location.hash.slice(1);
-      abrir(h === 'iphone' || h === 'android' ? h : /iPhone|iPad|iPod/.test(navigator.userAgent) ? 'iphone' : 'android');
+      var a = navigator.userAgent;
+      abrir($('#painel-' + (h || 'x').replace(/\W/g, '')) ? h : /iPhone|iPad|iPod/.test(a) ? 'iphone' : /Windows NT/.test(a) ? 'windows' : 'android');
     };
     abas.forEach(function (a, i) {
       a.addEventListener('click', function (e) { e.preventDefault(); history.replaceState(null, '', a.hash); abrir(a.dataset.aba); });
       a.addEventListener('keydown', function (e) {
         if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
         e.preventDefault();
-        abas[1 - i].focus();
-        abas[1 - i].click();
+        var outra = abas[(i + (e.key === 'ArrowRight' ? 1 : abas.length - 1)) % abas.length];
+        outra.focus();
+        outra.click();
       });
     });
     window.addEventListener('hashchange', pelaPagina);
