@@ -5,136 +5,96 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var todos = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-  // Cores tiradas do app: topo, base, texto, destaque, enfeite e a letra dos títulos.
+  // Tirado do app: nome, foto das telas, letra e três das cores de cada tema
+  // (topo, base, texto, destaque e enfeite, na ordem em que aparecem na foto).
   var TEMAS = [
-    ['RetroNexo', '#0B202B', '#050F17', '#FFFFFF', '#35D5D5', '#35D5D5', "'Oxanium'"],
-    ['Televisão', '#3A2416', '#1A0F08', '#FFF3E3', '#FF9F43', '#9A6236', "'Barlow Condensed'"],
-    ['Mapa', '#1E5B34', '#123F24', '#FFFFFF', '#FFDC5C', '#C9A45C', "'Nunito'"],
-    ['Vinil', '#17182B', '#08090F', '#F6F4FF', '#FF8272', '#454A86', "'Josefin Sans'"],
-    ['8 Bits', '#CBD592', '#B9C47E', '#1A2610', '#34501A', '#34501A', "'Jersey 15'"],
-    ['Fita cassete', '#F4E8D2', '#E6D3B1', '#2A1A10', '#99340A', '#E28A3C', "'Barlow Condensed'"],
-    ['Aquário', '#0A4A7A', '#03182C', '#FFFFFF', '#7FE0FF', '#4FB3E0', "'Nunito'"],
-    ['Computador', '#0B5F5F', '#084A4A', '#FFFFFF', '#FFE27A', '#1C3C8C', "'Barlow Condensed'"]
+    ["RetroNexo","retrohub","'Oxanium'",[["Petróleo e turquesa","#0B202B","#050F17","#FFFFFF","#35D5D5","#35D5D5"],["Branco e turquesa","#F4FAFB","#DFECEF","#12262D","#006B78","#006B78"],["Vinho e coral","#2A0F1B","#12060B","#FFF4F2","#FF8272","#FF8272"]]],
+    ["Cinema","cinema","'Josefin Sans'",[["Preto e dourado","#0D0B08","#000000","#F7F1E5","#E0B35A","#E0B35A"],["Preto e branco","#0E0E0E","#000000","#F5F5F5","#FFFFFF","#FFFFFF"],["Noite e prata","#0D1526","#03060D","#EEF2FA","#A9C4F0","#A9C4F0"]]],
+    ["Cubo","cube","'Oxanium'",[["Índigo e âmbar","#1D1B4B","#0A0922","#FFFFFF","#FFC04D","#6C63E8"],["Branco e azul","#F3F6FC","#D3DEEF","#131C2B","#1B5FD0","#8FB0E6"],["Petróleo e turquesa","#0D3440","#051318","#F2FFFF","#4FE3DA","#1F8A99"]]],
+    ["Neon","neon","'Josefin Sans'",[["Noite e rosa","#1A1020","#08050C","#FFF3FB","#FF5FB4","#4FD8FF"],["Azul e ciano","#0C1730","#04080F","#F0FAFF","#4FD8FF","#A47BFF"],["Roxo e amarelo","#1B1033","#07040F","#FFFDF0","#FFE04A","#B15CFF"]]],
+    ["Televisão","television","'Barlow Condensed'",[["Madeira e laranja","#3A2416","#1A0F08","#FFF3E3","#FF9F43","#9A6236"],["Rosa e vinho","#FADDE4","#F1C3CF","#3A1020","#97204A","#D58AA0"],["Grafite e verde","#23272B","#0E1012","#F1F5F2","#63E08A","#545B63"]]],
+    ["Álbum de figurinhas","album","'Nunito'",[["Verde e amarelo","#0F6B3C","#074023","#FFFFFF","#FFE04A","#FFD23F"],["Creme e vinho","#F6EDDC","#E3D2B4","#2B1A14","#7C1730","#B98A4E"],["Grafite e turquesa","#24292E","#0F1215","#F4F8FA","#5FE0D8","#2E7F85"]]],
+    ["Vinil","vinyl","'Josefin Sans'",[["Café e creme","#2B1D17","#120B08","#FFF4E4","#F0C987","#7A5238"],["Branco e azul","#F6F8FB","#E1E7EF","#141C26","#1B5FD0","#A9B9CC"],["Creme e telha","#F7EEDD","#E8D9BD","#2A1B12","#9C3D17","#C9A878"]]],
+    ["Máquina de jogos","vending","'Nunito'",[["Vermelho e amarelo","#3B0E12","#190507","#FFFFFF","#FFD23F","#C4202B"],["Azul e branco","#DDEBFA","#B4CEEA","#0E2238","#0B4FA8","#2B76D2"],["Menta e coral","#E2F6EE","#B7E2D1","#12302A","#A83223","#3FA98A"]]],
+    ["Fita cassete","cassette","'Barlow Condensed'",[["Creme e laranja","#F4E8D2","#E6D3B1","#2A1A10","#99340A","#E28A3C"],["Turquesa e rosa","#0F4B52","#07292E","#F2FFFE","#FFA3C4","#2FA5A5"],["Lilás e roxo","#EDE4FA","#D5C4EF","#20143A","#5A2AA8","#A98ADB"]]],
+    ["Aquário","bubbles","'Nunito'",[["Azul profundo","#0A4A7A","#03182C","#FFFFFF","#7FE0FF","#4FB3E0"],["Raso e azul","#DDF6FA","#A5DCE8","#0A2A36","#004F70","#4BAFC6"],["Abismo e âmbar","#0C1A22","#020608","#F1F8FA","#FFC24D","#2F6278"]]],
+    ["Vitrine","showcase","'Josefin Sans'",[["Preto e branco","#17181A","#000000","#FFFFFF","#E4E7EB","#5A5F66"],["Branco e grafite","#FFFFFF","#DDE1E6","#15181C","#343B44","#A9B1BB"],["Esmeralda e ouro","#06352A","#02130F","#F3FBF7","#F0CB6E","#1F7D62"]]],
+    ["Quadrinhos","comic","'Archivo'",[["Papel e vermelho","#FFF7E2","#FBE9C0","#141210","#C4161C","#FFC928"],["Noite e limão","#14161F","#07080C","#F8FAF0","#C9F23C","#5B3FD0"],["Amarelo e azul","#FFDB45","#FFC928","#14131A","#1A3FA8","#FFFFFF"]]],
+    ["Embarque","board","'Barlow Condensed'",[["Preto e amarelo","#1A1B1E","#0A0B0C","#FFFFFF","#FFD33D","#8A7420"],["Branco e azul","#F3F5F8","#DCE2EA","#141C26","#164FB0","#9DB6DB"],["Areia e telha","#F3EADB","#E0CFB2","#2B1F14","#8F3512","#C99F76"]]],
+    ["Estante","shelf","'Josefin Sans'",[["Nogueira e âmbar","#2A1A12","#140B07","#FFF5E9","#F0B45C","#B8743A"],["Branco e azul","#F6F7F9","#E4E8EE","#17202B","#1553BC","#9FB2C8"],["Carvalho e verde","#F4E8D6","#E7D5BA","#2C2013","#2F5E2E","#A9743C"]]],
+    ["Vidro","glass","'Nunito'",[["Azul e gelo","#10233F","#060D18","#FFFFFF","#9AD6FF","#4F7BFF"],["Neve e azul","#EAF2FB","#CFDFF1","#10202F","#0F58A8","#8EC2F0"],["Pôr do sol","#43182A","#16070D","#FFF5F0","#FFB27A","#FF5F8A"]]],
+    ["Mosaico","mosaic","'Nunito'",[["Branco e azul","#F5F8FD","#E4ECF8","#17233A","#2D62D8","#2D62D8"],["Noite e rosa","#241A2C","#120D17","#FAF2FA","#FF9BD2","#FF9BD2"],["Pêssego e laranja","#FFF3EA","#FCE1CF","#3A2015","#9E3F0D","#9E3F0D"]]],
+    ["Cartucho","cartridge","'Archivo'",[["Cinza e roxo","#DADBE2","#C0C2CC","#1D1C26","#55308A","#8C8E9C"],["Verde e amarelo","#123C22","#07190E","#F6FFF0","#FFDF4F","#33774A"],["Azul e ciano","#0D2347","#050E1E","#F0F8FF","#4FD8F2","#33548C"]]],
+    ["Mapa","world","'Nunito'",[["Campo e sol","#1E5B34","#123F24","#FFFFFF","#FFDC5C","#C9A45C"],["Neve e framboesa","#F1F7FC","#D6E6F2","#14202B","#A3154B","#7FA5C2"],["Deserto e mar","#F3DDA6","#E7C67F","#33210C","#0B5570","#A5702E"]]],
+    ["Mural","mural","'Nunito'",[["Cortiça e vermelho","#DDB680","#CDA167","#23150A","#7E1010","#7A4E22"],["Vinho e creme","#4A1722","#300E16","#FFF5E9","#FFCF9E","#86404E"],["Parede e mostarda","#F1EDE6","#DFD8CC","#26221C","#7A4A00","#B9AD98"]]],
+    ["Baralho","deck","'Barlow Condensed'",[["Feltro e dourado","#0E3B2A","#051A12","#FFF9E8","#F2CC6B","#F2CC6B"],["Branco e preto","#F5F5F3","#E3E3DF","#141414","#1C1C1C","#B3131B"],["Noite e rosa","#241A2C","#120D17","#FAF2FA","#FF9BD2","#FF9BD2"]]],
+    ["Revista","magazine","'Archivo'",[["Branco e vermelho","#FFFFFF","#F3F3F3","#141414","#D3161F","#D3161F"],["Preto e limão","#101010","#1A1A1A","#F7F7F2","#C9F23C","#C9F23C"],["Amarelo e preto","#FFD83D","#FFCB1F","#141414","#1C1C1C","#B3131B"]]],
+    ["Fliperama","arcade","'Oxanium'",[["Roxo e rosa","#220A45","#07020F","#F8EEFF","#FF5CC6","#6A5CFF"],["Verde e limão","#062B1C","#010B07","#EBFFF2","#7DFF5A","#00C2A8"],["Azul e ciano","#061A45","#01050F","#E8F5FF","#2CE1FF","#7A5CFF"]]],
+    ["8 Bits","pixel","'Jersey 15'",[["Verde de bolso","#CBD592","#B9C47E","#1A2610","#34501A","#34501A"],["Preto e branco","#141414","#000000","#F4F4F4","#FFFFFF","#FFFFFF"],["Roxo e menta","#2B1B47","#180E2A","#EFFFF6","#7CF0BE","#7CF0BE"]]],
+    ["Computador","desktop","'Barlow Condensed'",[["Verde-água e azul","#0B5F5F","#084A4A","#FFFFFF","#FFE27A","#1C3C8C"],["Areia e marinho","#EDE3CC","#DCCFB1","#1C1A14","#1F3F77","#1F3F77"],["Preto e verde","#050A06","#000000","#D6FFDF","#46E86A","#0E5A24"]]],
+    ["Clássico","classic","'Nunito'",[["Azul e amarelo","#0F357F","#071B45","#FFFFFF","#FFD23F","#FFD23F"],["Creme e azul","#F3ECD9","#E4DABF","#1E2330","#1F4E9E","#1F4E9E"],["Terminal verde","#06190D","#020A05","#D5FFE0","#3CE67A","#3CE67A"]]],
+    ["Portátil","handheld","'Nunito'",[["Cinza e uva","#E4E5EA","#CFD1D9","#1D1C26","#7A2A5E","#7A2A5E"],["Noite e turquesa","#10202A","#060D12","#F0FBFD","#35D5D5","#35D5D5"],["Vinho e coral","#2A0F1B","#12060B","#FFF4F2","#FF8272","#FF8272"]]],
+    ["Metrô","metro","'Barlow Condensed'",[["Branco e azul","#FFFFFF","#F0F2F5","#12161C","#0B4FA8","#9FB2C8"],["Noite e amarelo","#11151D","#080A0E","#F4F6FA","#FFD24A","#39445A"],["Creme e vermelho","#F8F2E6","#ECE2CE","#211A14","#B01E23","#C4B08E"]]],
+    ["Painéis","panels","'Archivo'",[["Preto e branco","#141416","#060607","#F6F6F6","#FFFFFF","#FFFFFF"],["Branco e vermelho","#FBFBFB","#ECECEE","#151515","#C4121C","#C4121C"],["Floresta e menta","#0E231C","#06100D","#EEF8F3","#57D9A3","#57D9A3"]]],
+    ["Galáxia","galaxy","'Oxanium'",[["Noite e dourado","#0B1030","#03040F","#F3F4FF","#FFD166","#8C7BFF"],["Lavanda e roxo","#EFEAFB","#DCD3F5","#241A42","#5B2DB5","#B79BEA"],["Preto e ciano","#06141A","#010406","#EAFBFF","#4FE3F2","#4F7BFF"]]],
+    ["Carrossel","carousel","'Barlow Condensed'",[["Grafite e laranja","#1A1E25","#0B0D10","#F5F5F2","#FF8A3D","#FF8A3D"],["Branco e azul","#F7F9FC","#E3E9F1","#141C26","#1B5FD0","#1B5FD0"],["Areia e telha","#F6EFE3","#E9DDC9","#2B1F14","#9C3D17","#9C3D17"]]]
   ];
-  // Jogos inventados: nenhum deles existe.
-  var JOGOS = [['Cometa Zero', '#5B3FD0'], ['Dino Sorvete', '#E0567A'], ['Rali Lunar', '#D9822B'], ['Torre de Areia', '#1F8A70'], ['Caverna Azul', '#2467C9']];
-  var ARTE = [
-    '<rect width="100" height="100" fill="#1c1250"/><path d="M0 74 100 40v60H0z" fill="#3a22a0"/><circle cx="66" cy="34" r="17" fill="#ffd166"/><path d="M52 44 6 78l38-24z" fill="#ff8b5e"/><path d="M58 50 26 88l36-32z" fill="#ffd166"/><g fill="#fff"><circle cx="18" cy="20" r="1.6"/><circle cx="38" cy="12" r="1.2"/><circle cx="88" cy="70" r="1.6"/><circle cx="30" cy="40" r="1"/></g>',
-    '<rect width="100" height="100" fill="#ffc2d1"/><circle cx="50" cy="118" r="52" fill="#fff0f3"/><path d="M38 58h24l-12 34z" fill="#d98e4a"/><path d="M30 58c-4-26 10-38 24-38 16 0 20 12 20 20h-14c12 2 14 10 12 18z" fill="#3fb37f"/><circle cx="58" cy="32" r="3.4" fill="#0d2b20"/><path d="M34 34l-8-4 6 11-8 0 7 8" fill="#2a8a60"/>',
-    '<rect width="100" height="100" fill="#26140c"/><circle cx="74" cy="26" r="14" fill="#f7e3b5"/><path d="M0 76q25-16 50 0t50-4v28H0z" fill="#e0913f"/><path d="M24 62l8-14h26l12 12 10 2v8H24z" fill="#e23d3d"/><path d="M36 58l4-7h14l7 7z" fill="#bfe9ff"/><circle cx="38" cy="71" r="7" fill="#111"/><circle cx="68" cy="71" r="7" fill="#111"/><circle cx="38" cy="71" r="3" fill="#ddd"/><circle cx="68" cy="71" r="3" fill="#ddd"/>',
-    '<rect width="100" height="100" fill="#8fdcc9"/><circle cx="20" cy="22" r="10" fill="#fff6d8"/><path d="M0 82h100v18H0z" fill="#d9a553"/><path d="M30 82V48h8v-8h8v8h8v-8h8v8h8v34z" fill="#f0c674"/><path d="M42 40V24h16v16z" fill="#e2b25c"/><path d="M50 24V10l14 6-14 5" fill="#e23d3d"/><path d="M45 82V68a5 5 0 0 1 10 0v14z" fill="#7a4e1e"/>',
-    '<rect width="100" height="100" fill="#07203f"/><path d="M0 0h100v20L88 44 76 18 62 38 48 16 34 42 20 20 8 34 0 24z" fill="#12457f"/><path d="M0 100V78l16-14 14 14 18-18 20 20 14-12 18 14v18z" fill="#0f3a6c"/><path d="M50 38l12 14-12 22-12-22z" fill="#6fe0ff"/><path d="M50 38v36L38 52z" fill="#b9f2ff"/>'
-  ];
-  var arte = function (i) { return '<svg class="capinha" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + ARTE[(i + 50) % 5] + '</svg>'; };
-  var caixa = function (i, estilo) { return '<div style="position:absolute;overflow:hidden;' + estilo + '">' + arte(i) + '</div>'; };
   var BRACO = 'M-4.384-6.93-10-12.546V-26.5Q-10-31-5.5-31H5.5Q10-31 10-26.5V-12.546L4.384-6.93A8.2 8.2 0 0 0-4.384-6.93Z';
   var simbolo = '<svg viewBox="-31 -31 62 62" aria-hidden="true">' + [0, 90, 180, 270].map(function (g) {
     return '<path d="' + BRACO + '" transform="rotate(' + g + ')" fill="' + (g === 90 ? '#FF7A66' : '#35D5D5') + '"/>';
   }).join('') + '<circle r="4.6" fill="currentColor"/></svg>';
   todos('[data-simbolo]').forEach(function (e) { e.innerHTML = simbolo; });
 
-  var ICONES = ['M4 5h7v14H4zM13 5h7v14h-7z', 'M12 20 4.5 12.5a4.6 4.6 0 0 1 7.5-5 4.6 4.6 0 0 1 7.5 5z', 'M12 7v5l3.5 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z', 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5 21 21', 'M4 9h16l-1 11H5zM8 9a4 4 0 0 1 8 0'];
-  var pe = '<div class="pe">' + ICONES.map(function (d) { return '<svg viewBox="0 0 24 24"><path d="' + d + '"/></svg>'; }).join('') + '</div>';
-  var cab = '<div class="cab">' + simbolo + 'RetroNexo</div>';
-  var nome = function (j) { return '<div class="nome">' + JOGOS[j][0] + '<small>' + (j + 1) + ' de 5</small></div>'; };
-
-  function retronexo(j) {
-    var bolas = ICONES.map(function (d, i) {
-      return '<i style="position:absolute;top:420px;left:' + (16 + i * 56) + 'px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--sur);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="22" fill="none" stroke="var(--acc)" stroke-width="1.8" stroke-linejoin="round"><path d="' + d + '"/></svg></i>';
-    }).join('');
-    return cab + '<b style="position:absolute;top:80px;left:22px;font-size:17px">Continuar jogando</b>' +
-      caixa(j, 'left:22px;top:112px;width:190px;height:190px;border-radius:16px;box-shadow:0 0 0 3px var(--acc)') +
-      caixa(j + 1, 'left:226px;top:127px;width:160px;height:160px;border-radius:16px') +
-      '<b style="position:absolute;left:22px;top:320px;font-size:22px">' + JOGOS[j][0] + '</b><span style="position:absolute;left:22px;top:350px;color:var(--soft);font-size:14px">Jogado ontem</span>' + bolas +
-      '<div style="position:absolute;left:22px;right:22px;top:498px;height:52px;border-radius:14px;background:var(--acc);color:var(--on);display:grid;place-items:center;font-weight:700">Continuar</div>';
-  }
-  function televisao(j) {
-    return cab + '<svg style="position:absolute;top:76px;left:90px" width="124" height="54" stroke="var(--soft)" stroke-width="3" stroke-linecap="round"><path d="M62 52 18 8M62 52l44-44"/><circle cx="18" cy="8" r="3"/><circle cx="106" cy="8" r="3"/></svg>' +
-      '<div style="position:absolute;left:18px;right:18px;top:128px;height:322px;border-radius:24px;background:linear-gradient(#b17a4b,#8a5530 45%,#5f3a20);box-shadow:0 12px 26px rgb(0 0 0/.45)"></div>' +
-      caixa(j, 'left:34px;top:144px;width:236px;height:216px;border-radius:26px;border:8px solid #0b0c0b') +
-      '<div style="position:absolute;left:42px;top:152px;width:220px;height:200px;border-radius:20px;background:repeating-linear-gradient(#0000 0 2px,rgb(0 0 0/.2) 2px 4px),radial-gradient(#0000 55%,rgb(0 0 0/.6))"></div>' +
-      '<b style="position:absolute;right:54px;top:162px;color:#7CFF8E;font-size:18px">CH 0' + (j + 1) + '</b>' +
-      '<div style="position:absolute;left:44px;top:382px;width:118px;height:46px;background:repeating-linear-gradient(rgb(0 0 0/.55) 0 3px,#0000 3px 8px)"></div>' +
-      '<div style="position:absolute;left:206px;top:376px;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#dadada,#6e6e6e);border:4px solid #241409;transform:rotate(' + j * 36 + 'deg)"><i style="position:absolute;left:21px;top:3px;width:5px;height:19px;border-radius:3px;background:#FF9F43"></i></div>' +
-      '<svg style="position:absolute;top:448px;left:60px" width="184" height="22" stroke="#120a05" stroke-width="9" stroke-linecap="round"><path d="M18 0 8 18M166 0l10 18"/></svg>' + nome(j) + pe;
-  }
-  function mapa(j) {
-    var xs = [152, 226, 164, 74, 128], s = '';
-    for (var i = 0; i < 4; i++) {
-      var y = 108 + i * 126, x = xs[i], c = JOGOS[(j + i) % 5][1];
-      s += '<div style="position:absolute;left:' + (x - 37) + 'px;top:' + (y - 37) + 'px;width:74px;height:74px;border-radius:50%;overflow:hidden;border:5px solid ' + (i ? c : 'var(--acc)') + ';box-shadow:0 0 0 2px #fff,0 6px 0 rgb(0 0 0/.35)">' + arte(j + i) + '</div>' +
-        '<b style="position:absolute;left:' + (x - 70) + 'px;top:' + (y + 44) + 'px;width:140px;text-align:center;font-size:12.5px"><span style="background:color-mix(in srgb,var(--ink) 12%,var(--a));padding:3px 9px;border-radius:9px">' + JOGOS[(j + i) % 5][0] + '</span></b>';
-    }
-    var d = 'M152 62V108C152 170 226 172 226 234S164 298 164 360 74 424 74 486 128 560 128 620';
-    return '<svg style="position:absolute;inset:0" width="304" height="630" fill="none"><path d="' + d + '" stroke="rgb(0 0 0/.3)" stroke-width="28"/><path d="' + d + '" stroke="var(--dec)" stroke-width="21"/><path d="' + d + '" stroke="#fff" stroke-opacity=".8" stroke-width="3" stroke-dasharray="9 9"/></svg>' + s + '<div style="position:absolute;inset:0 0 auto;height:60px;background:var(--a)"></div>' + cab + pe;
-  }
-  function vinil(j) {
-    return cab + '<div class="gira" style="position:absolute;left:96px;top:158px;width:208px;height:208px;border-radius:50%;background:conic-gradient(#0000,rgb(255 255 255/.22) 9%,#0000 20% 50%,rgb(255 255 255/.22) 60%,#0000 70%),repeating-radial-gradient(#111113 0 4px,#1e1e22 4px 5px)"><div style="position:absolute;inset:60px;border-radius:50%;overflow:hidden;border:5px solid ' + JOGOS[j][1] + '">' + arte(j) + '</div><i style="position:absolute;inset:0;margin:auto;width:12px;height:12px;border-radius:50%;background:#e8e8e8"></i></div>' +
-      caixa(j, 'left:20px;top:162px;width:172px;height:200px;border-radius:6px;box-shadow:0 12px 26px rgb(0 0 0/.55)') +
-      '<svg style="position:absolute;left:222px;top:136px" width="74" height="176" fill="none" stroke="#cfd3d8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="54" cy="18" r="13" fill="#3a3d42"/><path d="M54 18 52 104 34 142"/><path d="M34 142l-5 13" stroke="#2a2c30" stroke-width="12"/></svg>' + nome(j) + pe;
-  }
-  function bits(j) {
-    var l = JOGOS.map(function (g, i) {
-      return '<div style="padding:9px 12px;font-size:22px;' + (i === j ? 'background:var(--ink);color:var(--a)' : '') + '">' + (i === j ? '&gt; ' : '&nbsp; ') + g[0] + '</div>';
-    }).join('');
-    return '<div style="position:absolute;inset:0;background:radial-gradient(color-mix(in srgb,var(--ink) 20%,#0000) 1px,#0000 1.5px) 0 0/12px 12px"></div>' + cab.replace('15px', '20px') +
-      caixa(j, 'left:62px;top:82px;width:180px;height:180px;border:4px solid var(--ink);filter:grayscale(1) sepia(1) hue-rotate(38deg) contrast(1.15)') +
-      '<div style="position:absolute;left:22px;right:22px;top:290px;border:4px solid var(--ink);background:var(--a);padding:4px">' + l + '</div>' + pe;
-  }
-  function fita(j) {
-    function uma(i, topo, esc, op) {
-      var rolo = function (x) { return '<g transform="translate(' + x + ' 34)"><circle r="19" fill="#f1f1ee"/><g class="' + (op === 1 ? 'gira' : '') + '"><circle r="13" fill="#17171a"/><path d="M0-14v6M0 14V8M-12-7l5 3M12 7 7 4M-12 7l5-3M12-7 7-4" stroke="#f1f1ee" stroke-width="3.4"/></g></g>'; };
-      return '<div style="position:absolute;left:18px;top:' + topo + 'px;width:268px;height:172px;border-radius:12px;background:linear-gradient(#46464b,#26262a 45%,#151517);transform:scale(' + esc + ');opacity:' + op + ';box-shadow:0 12px 22px rgb(0 0 0/.35);color:#211e1a">' +
-        '<div style="position:absolute;left:16px;right:16px;top:12px;height:124px;border-radius:6px;overflow:hidden;background:#fbf6e9"><b style="display:block;padding:4px 10px;font-size:17px">' + JOGOS[(i + 5) % 5][0] + '</b><div style="height:88px;position:relative">' + arte(i) + '<svg style="position:absolute;left:41px;top:12px" width="154" height="68"><rect width="154" height="64" y="2" rx="32" fill="#17171a"/><rect x="54" y="18" width="46" height="32" fill="#3a3029"/>' + rolo(32) + rolo(122) + '</svg></div></div>' +
-        '<div style="position:absolute;left:62px;right:62px;bottom:0;height:28px;background:#3b3b40;clip-path:polygon(6% 0,94% 0,100% 100%,0 100%)"></div></div>';
-    }
-    return uma(j - 1, -8, .84, .65) + uma(j + 1, 356, .84, .65) + uma(j, 174, 1, 1) + '<div style="position:absolute;inset:0 0 auto;height:58px;background:var(--a)"></div>' + cab + '<div style="position:absolute;inset:486px 0 0;background:var(--b)"></div>' + nome(j) + pe;
-  }
-  function aquario(j) {
-    var b = [[152, 162, 160, 0], [84, 360, 108, 1], [220, 360, 108, 2], [84, 496, 100, 3], [220, 496, 100, 4]];
-    var s = b.map(function (p, i) {
-      return '<div style="position:absolute;left:' + (p[0] - p[2] / 2) + 'px;top:' + (p[1] - p[2] / 2) + 'px;width:' + p[2] + 'px;height:' + p[2] + 'px;animation:boia ' + (5 + i % 3) + 's ease-in-out infinite"><div style="position:absolute;inset:4px;border-radius:50%;overflow:hidden">' + arte(j + i) + '</div><div style="position:absolute;inset:0;border-radius:50%;background:linear-gradient(rgb(255 255 255/.6),#0000) 50% 9%/52% 26% no-repeat,radial-gradient(closest-side,#0000 66%,rgb(127 224 255/.45) 90%,rgb(255 255 255/.85))"></div></div>';
-    }).join('');
-    return '<div style="position:absolute;inset:0;background:linear-gradient(105deg,#0000 12%,rgb(79 179 224/.25) 18% 26%,#0000 32% 48%,rgb(79 179 224/.18) 54% 60%,#0000 66%)"></div>' + s + '<b style="position:absolute;top:256px;left:0;right:0;text-align:center;font-size:17px">' + JOGOS[j][0] + '</b>' + cab + pe;
-  }
-  function computador(j) {
-    var r = 'box-shadow:inset 2px 2px #fff,inset -2px -2px rgb(0 0 0/.5);';
-    var icone = function (i, x, y) { return caixa(i, 'left:' + (x + 17) + 'px;top:' + y + 'px;width:54px;height:54px;border:2px solid #d0cdc6') + '<span style="position:absolute;left:' + x + 'px;top:' + (y + 60) + 'px;width:88px;text-align:center;font-size:14px">' + JOGOS[(i + 5) % 5][0] + '</span>'; };
-    var pasta = function (n, c, x) { return '<svg style="position:absolute;left:' + (x + 15) + 'px;top:252px" width="58" height="48"><path d="M0 0h26v8h32v40H0z" fill="#be9731"/><path d="M0 14h58v34H0z" fill="#f6ce5c"/><path d="M33 29h19v12H33z" fill="' + c + '"/></svg><span style="position:absolute;left:' + x + 'px;top:306px;width:88px;text-align:center;font-size:14px">' + n + '</span>'; };
-    return '<div style="position:absolute;inset:0;background:radial-gradient(rgb(255 255 255/.09) 1px,#0000 1.5px) 0 0/8px 8px"></div>' + cab +
-      '<div style="position:absolute;left:12px;right:12px;top:72px;height:158px;background:#d0cdc6;color:#121212;padding:4px;' + r + '"><b style="display:block;background:#1C3C8C;color:#fff;padding:6px 9px;font-size:16px">Continuar jogando</b>' + caixa(j, 'left:14px;top:46px;width:98px;height:98px;border:2px solid #777') + '<div style="position:absolute;left:126px;top:50px;font-size:21px;font-weight:700">' + JOGOS[j][0] + '<small style="display:block;font-weight:400;font-size:15px;margin-top:8px">Jogado ontem</small></div></div>' +
-      pasta('Portáteis', '#E0567A', 8) + pasta('De mesa', '#1F8A70', 108) + pasta('Discos', '#5B3FD0', 208) +
-      icone(j + 1, 8, 350) + icone(j + 2, 108, 350) + icone(j + 3, 208, 350) + icone(j + 4, 8, 456) + pe.replace('class="pe"', 'class="pe" style="background:#d0cdc6;' + r + '--acc:#1C3C8C"');
-  }
-  var TELAS = [retronexo, televisao, mapa, vinil, bits, fita, aquario, computador];
-
-  var tema = 0, jogo = 0, tela = $('#tela'), raiz = document.documentElement;
+  var tema = 0, cor = 0, tela = $('#tela'), raiz = document.documentElement, pedido = 0;
   function luz(h) {
     return [1, 3, 5].reduce(function (t, i, k) { var c = parseInt(h.substr(i, 2), 16) / 255; c = c <= .04045 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4); return t + c * [.2126, .7152, .0722][k]; }, 0);
   }
-  function vestir() {
-    var t = TEMAS[tema];
-    ['--a', '--b', '--ink', '--acc', '--dec', '--disp'].forEach(function (v, i) { raiz.style.setProperty(v, t[i + 1]); });
-    raiz.style.setProperty('--on', luz(t[4]) > .3 ? '#04161c' : '#ffffff');
-    raiz.toggleAttribute('data-claro', luz(t[1]) > .4);
+  function foto(i) { return 'telas/' + TEMAS[(i + TEMAS.length) % TEMAS.length][1] + '.webp?v=4'; }
+  // A tela nova entra pelo lado do botão. Só troca quando a foto já chegou, para nunca piscar vazia.
+  function mostrar(lado) {
+    var meu = ++pedido, img = new Image(), onde = cor * 50;
+    img.onload = function () {
+      if (meu !== pedido) return;
+      var velha = tela.lastElementChild, nova = document.createElement('div');
+      nova.className = 'foto' + (lado && velha ? ' vem-' + lado : '');
+      nova.style.backgroundImage = 'url("' + img.src + '")';
+      nova.style.backgroundPosition = '0 ' + onde + '%';
+      tela.appendChild(nova);
+      while (tela.children.length > 2) tela.removeChild(tela.firstElementChild);
+      // Deixa prontas as fotos dos temas vizinhos.
+      [tema + 1, tema - 1].forEach(function (i) { new Image().src = foto(i); });
+    };
+    img.src = foto(tema);
+  }
+  function vestir(lado) {
+    var t = TEMAS[tema], c = t[3][cor];
+    ['--a', '--b', '--ink', '--acc', '--dec'].forEach(function (v, i) { raiz.style.setProperty(v, c[i + 1]); });
+    raiz.style.setProperty('--disp', t[2]);
+    raiz.style.setProperty('--on', luz(c[4]) > .3 ? '#04161c' : '#ffffff');
+    raiz.toggleAttribute('data-claro', luz(c[1]) > .4);
     var barra = $('meta[name=theme-color]');
-    if (barra) barra.content = t[1];
+    if (barra) barra.content = c[1];
     if (tela) {
-      tela.innerHTML = TELAS[tema](jogo);
+      mostrar(lado);
       $('#tema').textContent = t[0];
-      $('#anuncio').textContent = 'Tema ' + t[0] + ', jogo ' + JOGOS[jogo][0];
+      $('#qual').textContent = 'Tema ' + (tema + 1) + ' de ' + TEMAS.length + ', em ' + c[0].toLowerCase() + '.';
+      $('#anuncio').textContent = 'Tema ' + t[0] + ', cores ' + c[0].toLowerCase();
     }
   }
-  try { tema = Math.min(TEMAS.length - 1, Math.max(0, parseInt(localStorage.getItem('retronexo-tema'), 10) || 0)); } catch (e) { /* sem memória no navegador */ }
+  try {
+    var salvo = (localStorage.getItem('retronexo-visual') || '0.0').split('.');
+    tema = Math.min(TEMAS.length - 1, Math.max(0, parseInt(salvo[0], 10) || 0));
+    cor = Math.min(2, Math.max(0, parseInt(salvo[1], 10) || 0));
+  } catch (e) { /* sem memória no navegador */ }
   vestir();
 
   function mover(lado) {
-    if (lado === 'direita') tema = (tema + 1) % TEMAS.length;
-    else if (lado === 'esquerda') tema = (tema + TEMAS.length - 1) % TEMAS.length;
-    else if (lado === 'baixo') jogo = (jogo + 1) % 5;
-    else jogo = (jogo + 4) % 5;
-    vestir();
-    try { localStorage.setItem('retronexo-tema', tema); } catch (e) { /* idem */ }
+    if (lado === 'direita' || lado === 'esquerda') {
+      tema = (tema + (lado === 'direita' ? 1 : TEMAS.length - 1)) % TEMAS.length;
+      cor = 0;
+    } else cor = (cor + (lado === 'baixo' ? 1 : 2)) % 3;
+    vestir(lado);
+    try { localStorage.setItem('retronexo-visual', tema + '.' + cor); } catch (e) { /* idem */ }
   }
   todos('.pad button,.vira').forEach(function (b) { b.addEventListener('click', function () { mover(b.dataset.lado); }); });
   var pad = $('.pad');
