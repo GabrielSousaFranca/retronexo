@@ -49,7 +49,7 @@
   function luz(h) {
     return [1, 3, 5].reduce(function (t, i, k) { var c = parseInt(h.substr(i, 2), 16) / 255; c = c <= .04045 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4); return t + c * [.2126, .7152, .0722][k]; }, 0);
   }
-  function foto(i) { return 'telas/' + TEMAS[(i + TEMAS.length) % TEMAS.length][1] + '.webp?v=5'; }
+  function foto(i) { return 'telas/' + TEMAS[(i + TEMAS.length) % TEMAS.length][1] + '.webp?v=6'; }
   // A tela nova entra pelo lado do botão. Só troca quando a foto já chegou, para nunca piscar vazia.
   function mostrar(lado) {
     var meu = ++pedido, img = new Image(), onde = cor * 50;
