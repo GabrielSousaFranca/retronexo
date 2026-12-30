@@ -133,6 +133,52 @@
     });
   }
 
+  // JOGAR JUNTO: o que um faz aparece na tela do outro
+  var mesa = $('#mesa');
+  if (mesa) {
+    var LANCES = {
+      duo: [['Você pula', 'pula1', 'O seu boneco pulou nas duas telas.'], ['Seu amigo pula', 'pula2', 'O boneco do seu amigo pulou nas duas telas.']],
+      cabo: [['Trocar', 'trocou', 'Cada um ficou com o do outro.']],
+      radio: [['Ultrapassar', 'passou', 'Quem estava atrás passou para a frente, nas duas telas.']]
+    };
+    var piscar = function (classe) {
+      mesa.classList.remove(classe);
+      void mesa.offsetWidth;
+      mesa.classList.add(classe);
+    };
+    var lances = $('#lances');
+    var trocarModo = function (modo) {
+      mesa.className = 'mesa';
+      todos('[data-modo]').forEach(function (b) { if (b !== mesa) b.setAttribute('aria-pressed', b.dataset.modo === modo); });
+      // Em SVG, "hidden" só vale como atributo.
+      todos('[data-cena]').forEach(function (g) { if (g.getAttribute('data-cena') === modo) g.removeAttribute('hidden'); else g.setAttribute('hidden', ''); });
+      todos('[data-sobre]').forEach(function (d) { d.hidden = d.dataset.sobre !== modo; });
+      lances.textContent = '';
+      LANCES[modo].forEach(function (l, n) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = n ? 'btn vazado' : 'btn';
+        b.textContent = l[0];
+        b.addEventListener('click', function () {
+          piscar('passa');
+          if (modo === 'duo') piscar(l[1]); else mesa.classList.toggle(l[1]);
+          if (modo === 'radio') piscar('corre');
+          $('#lance').textContent = l[2];
+        });
+        lances.appendChild(b);
+      });
+    };
+    todos('.modos button').forEach(function (b) { b.addEventListener('click', function () { trocarModo(b.dataset.modo); }); });
+    trocarModo('duo');
+  }
+
+  // COMUNIDADE: com o convite preenchido, os links do Discord aparecem no site
+  var DISCORD = '';
+  if (DISCORD) todos('[data-discord]').forEach(function (e) {
+    e.hidden = false;
+    todos('a', e).forEach(function (a) { a.href = DISCORD; a.rel = 'noopener'; });
+  });
+
   // DOWNLOAD
   var abas = todos('.abas a');
   if (abas.length) {
